@@ -1,0 +1,4 @@
+eel>=0.18.2
+gevent
+curl_cffi>=0.7.0
+tzdata

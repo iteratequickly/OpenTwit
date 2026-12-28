@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe70a">
+  <meta name="description" content="A watchlist reader for public Stocktwits posts and replies.">
+  <title>OpenTwit</title>
+  <link rel="icon" id="favicon">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="#" aria-label="OpenTwit v1.0 home">
+      <span class="brand-mark"><i data-lucide="messages-square"></i></span>
+      <span>OpenTwit <small class="version">v1.0</small></span>
+    </a>
+    <form id="search" role="search">
+      <label class="sr-only" for="symbol">Stock ticker</label>
+      <input id="symbol" name="symbol" maxlength="15" autocomplete="off" spellcheck="false" placeholder="Ticker">
+      <button id="search-button" type="submit"><i data-lucide="plus"></i> Add ticker</button>
+      <button id="refresh" type="button" aria-label="Refresh" title="Refresh"><i data-lucide="refresh-cw"></i></button>
+    </form>
+  </header>
+
+  <main>
+    <div id="home">
+      <section class="intro">
+        <div>
+          <h1>Stocktwits posts, by ticker</h1>
+          <p class="subheading">Add stocks to your watchlist, then read their posts and replies. No Stocktwits account
+            needed.</p>
+        </div>
+        <p id="home-status" role="status" aria-live="polite"></p>
+      </section>
+      <div class="toolbar">
+      <button id="import" type="button"><i data-lucide="upload"></i> Import</button>
+      <button id="export" type="button"><i data-lucide="download"></i> Export</button>
+      <button id="remove-all" type="button"><i data-lucide="trash-2"></i> Remove all</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="">My order (drag to change)</option>
+          <option value="new">Most new posts</option>
+          <option value="change">Price change, high to low</option>
+        </select>
+      </label>
+      </div>
+      <ul id="watchlist"></ul>
+    </div>
+
+    <div id="ticker-view" hidden>
+      <button id="back" type="button"><i data-lucide="arrow-left"></i> Back</button>
+      <section class="intro ticker-head">
+        <div>
+          <div class="company">
+            <span id="company-logo"></span>
+            <div>
+              <h1 id="ticker-title"></h1>
+              <p id="company-name" class="subheading"></p>
+            </div>
+          </div>
+          <div id="company-quote"></div>
+          <dl id="company-facts"></dl>
+          <p id="status" role="status" aria-live="polite">Loading…</p>
+        </div>
+        <section id="price-chart" aria-label="Price chart">
+          <div id="timeframes" role="group" aria-label="Chart timeframe">
+            <button type="button" data-timeframe="1h" aria-pressed="true">1h</button>
+            <button type="button" data-timeframe="4h" aria-pressed="false">4h</button>
+            <button type="button" data-timeframe="1d" aria-pressed="false">1d</button>
+          </div>
+          <div id="chart-area"></div>
+        </section>
+      </section>
+      <div id="tabs" class="tabs" role="group" aria-label="Ticker content">
+        <button type="button" data-tab="posts" aria-pressed="true"><i data-lucide="message-square-text"></i> Posts</button>
+        <button type="button" data-tab="news" aria-pressed="false"><i data-lucide="newspaper"></i> News</button>
+      </div>
+      <section id="news" aria-label="News" hidden></section>
+      <div id="posts-panel">
+      <div class="tally" role="group" aria-label="Filter threads by sentiment">
+        <button type="button" data-filter="" aria-pressed="true"><span><i data-lucide="list"></i> All threads</span>
+          <b>0</b></button>
+        <button type="button" data-filter="Bullish" aria-pressed="false"><span><i data-lucide="trending-up"></i>
+            Bullish</span> <b>0</b></button>
+        <button type="button" data-filter="Bearish" aria-pressed="false"><span><i data-lucide="trending-down"></i>
+            Bearish</span> <b>0</b></button>
+      </div>
+      <section id="threads" aria-label="Discussions"></section>
+      <button id="more" class="secondary" type="button" hidden>
+        <i data-lucide="history"></i> Load older posts
+      </button>
+      </div>
+    </div>
+      <section id="about-view" hidden aria-labelledby="about-title">
+        <button id="about-back" type="button"><i data-lucide="arrow-left"></i> Back</button>
+        <h1 id="about-title">About</h1>
+        <p>OpenTwit is made by <a href="https://github.com/iteratequickly" target="_blank"
+            rel="noopener noreferrer">iteratequickly</a>.</p>
+        <p>I built it because I wanted to read what people are saying about the stocks I follow without
+          signing up for anything.</p>
+        <ul class="uses">
+          <li><i data-lucide="lock-open"></i><h2>No sign-up</h2><p>Read public posts and replies without an account or a prompt to make one.</p></li>
+          <li><i data-lucide="list"></i><h2>What’s new, at a glance</h2><p>Your tickers in one list, with prices and a count of new posts.</p></li>
+          <li><i data-lucide="messages-square"></i><h2>Threads you can follow</h2><p>Replies sit under the post they answer, away from the clutter.</p></li>
+          <li><i data-lucide="newspaper"></i><h2>Context close by</h2><p>Check the price chart, the news and who’s posting from the same ticker page.</p></li>
+        </ul>
+      </section>
+  </main>
+
+  <footer>
+    <button id="about-link" type="button">About</button>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="dialog-title"><i data-lucide="messages-square"></i> Full thread</h2>
+      </div>
+      <button id="close" class="icon-button" type="button" aria-label="Close thread"><i data-lucide="x"></i></button>
+    </div>
+    <p id="popup-status" role="status" aria-live="polite"></p>
+    <div id="popup-thread"></div>
+  </dialog>
+
+  <dialog id="profile" aria-labelledby="profile-name">
+    <div class="dialog-header">
+      <h2 id="profile-name"></h2>
+      <button id="profile-close" class="icon-button" type="button" aria-label="Close profile"><i data-lucide="x"></i></button>
+    </div>
+    <div id="profile-body"></div>
+  </dialog>
+
+  <dialog id="lightbox" aria-label="Attached image">
+    <button id="lightbox-close" type="button" aria-label="Close image"><i data-lucide="x"></i> Close</button>
+    <img id="lightbox-image" alt="Chart attached by poster">
+  </dialog>
+
+  <template id="thread-template">
+    <article class="thread" tabindex="0">
+      <div class="comments"></div>
+    </article>
+  </template>
+
+  <template id="comment-template">
+    <details open>
+      <summary>
+        <img class="avatar" alt="" loading="lazy" decoding="async">
+        <button class="user" type="button"></button>
+        <time class="time"></time>
+        <em class="mood" hidden></em>
+      </summary>
+      <p class="body"></p>
+      <button class="chart-button" type="button" aria-label="Enlarge image" hidden><img class="chart" loading="lazy"
+          decoding="async" alt="Chart attached by poster"></button>
+      <div class="counts">
+        <i data-lucide="message-circle"></i> <span class="reply-count">0</span> replies
+        <span class="like"><i data-lucide="heart"></i></span> <span class="like-count">0</span>
+        <span class="sr-only">likes</span>
+      </div>
+      <div class="replies"></div>
+    </details>
+  </template>
+
+  <script src="/eel.js"></script>
+  <script src="lucide_min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
