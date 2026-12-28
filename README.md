@@ -15,6 +15,14 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/iteratequickly/OpenTwit/releases"><img src="https://img.shields.io/github/downloads/iteratequickly/OpenTwit/total.svg?label=Downloads" alt="Downloads"></a>
+  <a href="https://github.com/iteratequickly/OpenTwit/releases"><img src="https://img.shields.io/github/v/release/iteratequickly/OpenTwit" alt="GitHub release"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10+"></a>
+  <a href="#-getting-started"><img src="https://img.shields.io/badge/Platform-Desktop-green" alt="Platform: Desktop"></a>
+</p>
+
+<p align="center">
   <a href="#-features">Features</a> ·
   <a href="#-a-closer-look">A closer look</a> ·
   <a href="#-getting-started">Getting started</a> ·
@@ -29,7 +37,6 @@
   <sub>Images of the interface are illustrations with made-up data.</sub>
 </p>
 
----
 
 ## What is OpenTwit?
 
