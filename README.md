@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="#-features">Features</a> ·
-  <a href="#-screenshots">Screenshots</a> ·
+  <a href="#-a-closer-look">A closer look</a> ·
   <a href="#-getting-started">Getting started</a> ·
   <a href="#-good-to-know">Good to know</a>
 </p>
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <sub>Interface screenshots use illustrative data.</sub>
+  <sub>Images of the interface are illustrations with made-up data.</sub>
 </p>
 
 ---
@@ -44,73 +44,80 @@ Your watchlist, prices, posts, news and discussions all live in one place.
 | | Feature | What it does |
 |:--:|---|---|
 | 👤 | **No sign-up** | Browse public posts and replies without an account or registration prompts. |
-| 📋 | **A watchlist at a glance** | Keep your tickers together with prices and new-post counts. |
-| 🆕 | **New-post tracking** | Easily spot posts published since your last visit. |
-| 💬 | **Threaded conversations** | Follow replies in context instead of digging through a flat feed. |
-| 📈 | **Ticker insights** | Bring price charts, discussions and news together on one page. |
-| 📰 | **Latest news** | See Yahoo Finance headlines alongside the conversation. |
-| 🔍 | **Public profiles** | Explore who's posting and browse their recent activity. |
-| 🗂️ | **Your watchlist, your way** | Rearrange, import and export your tickers. Your data stays in a local file. |
+| 📋 | **A watchlist at a glance** | See prices and new-post counts, and sort by either. |
+| 🆕 | **New-post tracking** | Posts and replies published since your last visit are labelled. |
+| 💬 | **Threaded conversations** | Follow replies in context, and filter by Bullish or Bearish. |
+| 📈 | **Price charts** | View 1h, 4h and 1d charts beside the discussion. |
+| 📰 | **Latest news** | Read Yahoo Finance headlines on the ticker page. |
+| 🔗 | **Ticker links** | Select a `$TICKER` in a post to open its stream. |
+| 🔍 | **Public profiles** | See who's posting and browse their recent activity. |
+| 🗂️ | **Your watchlist, your way** | Drag to reorder, import, export or remove all. |
 
-## 📸 Screenshots
-
-### 👀 Your watchlist, at a glance
-
-See prices and new-post counts together. Posts you haven't seen since your last visit are marked **New**.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/newposts.png" alt="New posts highlighted in the OpenTwit watchlist" width="680">
-</p>
+## 📸 A closer look
 
 ### 📈 Everything about a ticker
 
-Open a ticker to explore its price chart, Stocktwits discussions and related news without switching between apps.
+Open a ticker to see its price chart, Stocktwits posts and related news without switching apps.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/ticker.png" alt="Ticker page showing a price chart, posts and news" width="680">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/ticker.png" alt="Ticker page with a price chart, Posts and News tabs and two posts" width="680">
+</p>
+
+### 🆕 Know what's new
+
+The watchlist counts posts since you last opened each ticker. On the ticker page, those posts are marked **New**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/newposts.png" alt="Posts published after your last visit are marked new" width="680">
 </p>
 
 ### 📰 Keep up with the news
 
-Browse Yahoo Finance headlines directly from the ticker page.
+Switch from **Posts** to **News** for Yahoo Finance headlines.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/news.png" alt="Yahoo Finance news headlines in OpenTwit" width="680">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/news.png" alt="News tab listing example headlines" width="680">
 </p>
 
 ### 💬 Follow the conversation
 
-Replies stay underneath the posts they belong to, making discussions easier to follow.
-
-You can also filter posts by **Bullish** or **Bearish** sentiment.
+Select a post to open its thread, where replies sit underneath the messages they answer.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/threads.png" alt="Threaded Stocktwits conversation with nested replies" width="680">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/threads.png" alt="Opening post with nested replies" width="480">
 </p>
 
+You can filter threads by the **Bullish** or **Bearish** sentiment of the opening post. Counts cover loaded posts only.
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/sentiment.png" alt="Bullish and Bearish sentiment filters" width="480">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/sentiment.png" alt="All, Bullish and Bearish filter buttons" width="480">
 </p>
 
 ### 👤 See who's behind the posts
 
-Select a username or profile picture to explore a public profile, including account information and recent posts.
+Select a username or profile picture to open a public profile with account details and recent posts.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/profile.png" alt="Public Stocktwits profile card showing account details and recent activity" width="580">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/profile.png" alt="Profile card with picture, counts and a recent post" width="480">
 </p>
 
 ### 🔒 Your watchlist stays yours
 
-Reorder your tickers and import or export your watchlist whenever you like.
+Your watchlist is stored in `watchlist.json`, beside the application.
 
-Your configuration is stored locally in `watchlist.json`, alongside the application.
+- **Reorder:** set **Sort by** to **My order**, then drag a ticker, or focus it and press Shift with an arrow key.
+- **Export** and **Import:** save a copy, or add the tickers from one without overwriting your own.
+- **Remove all:** delete your tickers and the file, after confirmation.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/storage.png" alt="Local watchlist storage with import and export options" width="580">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/storage.png" alt="Local watchlist storage with import and export" width="580">
 </p>
 
 ## 🚀 Getting started
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/quickstart.png" alt="Four-step OpenTwit quick start guide" width="760">
+</p>
 
 ### 🧰 Requirements
 
@@ -163,46 +170,42 @@ python app.py
 
 Enter a symbol such as `AAPL` and select **Add ticker**.
 
-That's it. Your watchlist is ready.
+### 🛠️ Build an executable (optional)
 
-### ⚡ Quick start
+```bash
+python -m pip install pyinstaller "setuptools<81"
+python -m eel app.py web --onefile --noconsole
+```
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/quickstart.png" alt="Four-step OpenTwit quick start guide" width="760">
-</p>
+The result is in the `dist` folder. Keep it somewhere you can write to, because `watchlist.json` is saved beside it.
 
 ## 💡 Good to know
-
-A few things worth knowing before you get started.
 
 | Topic | Details |
 |---|---|
 | 🖥️ **Platform** | Designed for desktop use. |
-| 🌐 **Data sources** | OpenTwit retrieves public content from Stocktwits and Yahoo Finance. |
-| 🔌 **Unofficial access** | Neither service guarantees uninterrupted access. APIs and access restrictions can change, and some discussions may load partially. |
-| 🕵️ **Privacy** | No accounts or stored credentials. Requests go directly to the relevant services to retrieve content. Fonts and images may also load from their respective hosts. |
-| 💾 **Local storage** | Your watchlist is saved locally in `watchlist.json`. |
-| 🚦 **HTTP 403 / 429 errors** | These usually indicate access restrictions or rate limiting. Wait before retrying and consider keeping your watchlist shorter. |
+| 🌐 **Data sources** | Public content from Stocktwits and Yahoo Finance. |
+| 🔌 **Unofficial access** | Neither service guarantees access. APIs and restrictions can change, and some threads may load partially. |
+| 🕵️ **Privacy** | No accounts or stored credentials. |
+| 🚦 **HTTP 403 / 429 errors** | Usually access restrictions or rate limiting. Wait before retrying and keep your watchlist shorter. |
 | 🔄 **Missing prices or news** | Try pressing **Refresh**. |
-| 🪟 **Window won't open** | Check your browser installation and try reinstalling the Python requirements. |
-| 🧪 **Testing** | There is currently no automated test suite. Recent features have not been independently verified against the live services. |
+| 🪟 **Window won't open** | Check your browser installation and reinstall the Python requirements. |
+| 🧪 **Testing** | There is no automated test suite. Recent features have not been independently verified against the live services. |
 
 ## 🔧 How it works
 
-OpenTwit keeps things straightforward.
-
-The desktop interface communicates with `app.py`, which retrieves the requested information from Stocktwits and Yahoo Finance and passes it back to the window.
+The desktop interface talks to `app.py`, which retrieves information from Stocktwits and Yahoo Finance and passes it back to the window.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/dataflow.png" alt="OpenTwit data flow between the desktop window, app.py, Stocktwits and Yahoo Finance" width="760">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/dataflow.png" alt="Data flow between the window, app.py, Stocktwits and Yahoo Finance" width="760">
 </p>
 
 ### 🔐 Privacy by design
 
-No OpenTwit account, analytics pipeline or credential storage.
+There is no OpenTwit account, analytics or credential storage. Requests go directly to the services that hold the content, and fonts and images load from their hosts.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/privacy.png" alt="OpenTwit privacy overview showing what information leaves your computer" width="640">
+  <img src="https://raw.githubusercontent.com/iteratequickly/OpenTwit/refs/heads/main/assets/privacy.png" alt="What information leaves your computer" width="640">
 </p>
 
 ## ⚖️ Licence and Terms
@@ -217,3 +220,5 @@ Nothing displayed by OpenTwit constitutes financial advice or a recommendation t
 
 ### 📄 Licence
 This project is licensed under the **MIT Licence**. See the [LICENSE](LICENSE) file for details.
+
+Icons are from [Lucide](https://lucide.dev) (ISC licence).
